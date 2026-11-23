@@ -1,0 +1,61 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>guyrandomjust - Just a random guy</title>
+  <style>
+    :root { --bg:#0f1117; --surface:#171a24; --surface-hover:#1e2330; --text:#eef1f6; --muted:#9aa3b2; --accent:#5b8cff; --accent-soft:rgba(91,140,255,.14); --border:#262b3b; --radius:12px; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; min-height:100vh; display:flex; flex-direction:column; }
+    .container { width:100%; max-width:900px; margin:0 auto; padding:0 20px; }
+    header { padding:64px 0 36px; border-bottom:1px solid var(--border); }
+    .badge { display:inline-block; font-size:.78rem; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:var(--accent); background:var(--accent-soft); padding:4px 10px; border-radius:999px; margin-bottom:14px; }
+    h1 { font-size:clamp(1.75rem,4vw,2.5rem); font-weight:700; letter-spacing:-.02em; margin-bottom:10px; }
+    .subtitle { color:var(--muted); font-size:1.05rem; max-width:600px; }
+    main { flex:1; padding:40px 0 64px; }
+    .section-title { font-size:.9rem; font-weight:600; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin-bottom:18px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px; display:flex; flex-direction:column; justify-content:space-between; gap:16px; transition:transform .16s ease,border-color .16s ease,background .16s ease; }
+    .card:hover { transform:translateY(-2px); border-color:var(--accent); background:var(--surface-hover); }
+    .card h2 { font-size:1.15rem; margin-bottom:8px; }
+    .card p { color:var(--muted); font-size:.94rem; }
+    .card-link { align-self:flex-start; text-decoration:none; color:var(--accent); font-weight:600; font-size:.92rem; }
+    .card-link:hover { text-decoration:underline; }
+    footer { border-top:1px solid var(--border); padding:24px 0; color:var(--muted); font-size:.88rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <span class="badge">GitHub Pages</span>
+      <h1>guyrandomjust - Just a random guy</h1>
+      <p class="subtitle">Personal hub for experiments, tools, archives, and side projects hosted on GitHub Pages.</p>
+    </div>
+  </header>
+  <main>
+    <div class="container">
+      <div class="section-title">Projects</div>
+      <div class="grid">
+        <article class="card">
+          <div>
+            <h2>Talonà Archives</h2>
+            <p>Searchable static digital archive portal indexing categorized threads, media, and records across split GitHub Pages repositories.</p>
+          </div>
+          <a class="card-link" href="https://guyrandomjust-del.github.io/talona-archives/" target="_blank" rel="noopener noreferrer">Open Talonà Archives -></a>
+        </article>
+        <article class="card">
+          <div>
+            <h2>More Projects Soon</h2>
+            <p>Additional web builds, utilities, and experiments will be added here as they go live.</p>
+          </div>
+          <a class="card-link" href="https://github.com/guyrandomjust-del" target="_blank" rel="noopener noreferrer">View GitHub Profile -></a>
+        </article>
+      </div>
+    </div>
+  </main>
+  <footer>
+    <div class="container">guyrandomjust - Just a random guy · Hosted on GitHub Pages</div>
+  </footer>
+</body>
+</html>
