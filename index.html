@@ -1,4 +1,4 @@
-﻿
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,211 +8,15 @@
 
   <title>guyrandomjust - Just a random guy</title>
 
-  <style>
-    :root {
-      --bg: #0f1117;
-      --surface: #171a24;
-      --surface-hover: #1e2330;
-      --text: #eef1f6;
-      --muted: #9aa3b2;
-      --accent: #5b8cff;
-      --accent-soft: rgba(91,140,255,.14);
-      --border: #262b3b;
-      --radius: 12px;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: system-ui, -apple-system, Segoe UI,
-                   Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    header {
-      padding: 64px 0 36px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .badge {
-      display: inline-block;
-      font-size: .78rem;
-      font-weight: 600;
-      letter-spacing: .04em;
-      text-transform: uppercase;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
-
-    h1 {
-      font-size: clamp(1.75rem, 4vw, 2.5rem);
-      font-weight: 700;
-      letter-spacing: -.02em;
-      margin-bottom: 10px;
-    }
-
-    .subtitle {
-      color: var(--muted);
-      font-size: 1.05rem;
-      max-width: 600px;
-    }
-
-    main {
-      flex: 1;
-      padding: 40px 0 64px;
-    }
-
-    .section-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 18px;
-    }
-
-    .section-title,
-    .project-count {
-      font-size: .85rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: .06em;
-      color: var(--muted);
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
-      transition: transform .16s ease,
-                  border-color .16s ease,
-                  background .16s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-2px);
-      border-color: var(--accent);
-      background: var(--surface-hover);
-    }
-
-    .card h2 {
-      font-size: 1.15rem;
-      margin-bottom: 8px;
-    }
-
-    .card p {
-      color: var(--muted);
-      font-size: .94rem;
-    }
-
-    .tag {
-      display: inline-block;
-      color: var(--accent);
-      background: var(--accent-soft);
-      font-size: .68rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: .05em;
-      padding: 4px 8px;
-      border-radius: 5px;
-      margin-bottom: 12px;
-    }
-
-    .card-link {
-      align-self: flex-start;
-      text-decoration: none;
-      color: var(--accent);
-      font-weight: 600;
-      font-size: .92rem;
-    }
-
-    .card-link:hover {
-      text-decoration: underline;
-    }
-
-    a:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 5px;
-      border-radius: 3px;
-    }
-
-    .coming-soon {
-      border-style: dashed;
-    }
-
-    .coming-soon .tag {
-      background: var(--border);
-      color: var(--muted);
-    }
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 24px 0;
-      color: var(--muted);
-      font-size: .88rem;
-    }
-
-    @media (max-width: 600px) {
-      .grid {
-        grid-template-columns: 1fr;
-      }
-
-      header {
-        padding: 40px 0 28px;
-      }
-
-      main {
-        padding: 28px 0 40px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .card {
-        transition: none;
-      }
-
-      .card:hover {
-        transform: none;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="./assets/site.css" />
 </head>
-
 <body>
-
-  <header>
+<div class="portfolio-page">
+<header>
     <div class="container">
       <span class="badge">Personal Portfolio</span>
 
-      <h1>guyrandomjust - Just a random guy</h1>
+      <h1>guyrandomjust <span class="hero-phrase">- Just a random guy</span></h1>
 
       <p class="subtitle">
         Personal hub for web experiments, digital archives,
@@ -236,7 +40,7 @@
           <div>
             <span class="tag">Digital Archive</span>
 
-            <h2>Talonà Archives</h2>
+            <h3>Talonà Archives</h3>
 
             <p>
               Searchable static digital archive portal
@@ -258,7 +62,7 @@
           <div>
             <span class="tag">Wiki Project</span>
 
-            <h2>Wikilecta</h2>
+            <h3>Wikilecta</h3>
 
             <p>
               A wiki-style web project for organizing
@@ -279,7 +83,7 @@
           <div>
             <span class="tag">Knowledge Base</span>
 
-            <h2>Asterion Wiki</h2>
+            <h3>Asterion Wiki</h3>
 
             <p>
               A dedicated wiki-style website for
@@ -300,7 +104,7 @@
           <div>
             <span class="tag">Coming Soon</span>
 
-            <h2>More Projects Soon</h2>
+            <h3>More Projects Soon</h3>
 
             <p>
               Additional web builds, utilities, and
@@ -325,6 +129,6 @@
       guyrandomjust - Just a random guy · Hosted on GitHub Pages
     </div>
   </footer>
-
+</div>
 </body>
 </html>
