@@ -1,0 +1,33 @@
+{
+  "skills": {
+    "about-kombai": {
+      "commit": "3de62a894be3e068a7183ef0410acbc8d37ceeae",
+      "computedHash": "7a77f548a6b37155e457d2cfe489b53654032c6df24dfa60bd181117ac542e94",
+      "skillPath": "skills/about-kombai/SKILL.md",
+      "source": "kombai-io/agent-plugins",
+      "sourceType": "github"
+    },
+    "generate-assets-with-kombai": {
+      "commit": "3de62a894be3e068a7183ef0410acbc8d37ceeae",
+      "computedHash": "0074737fe019e42a4a67a4a2e1b60af010ff9edd0ff2053be2c8152b258063f0",
+      "skillPath": "skills/generate-assets-with-kombai/SKILL.md",
+      "source": "kombai-io/agent-plugins",
+      "sourceType": "github"
+    },
+    "get-started-with-kombai": {
+      "commit": "3de62a894be3e068a7183ef0410acbc8d37ceeae",
+      "computedHash": "3a7837db9698b81c0b5b7b5966437eaba7d11e8581141ea44297a4e561884490",
+      "skillPath": "plugins/claude-code/skills/get-started-with-kombai/SKILL.md",
+      "source": "kombai-io/agent-plugins",
+      "sourceType": "github"
+    },
+    "work-with-kombai": {
+      "commit": "3de62a894be3e068a7183ef0410acbc8d37ceeae",
+      "computedHash": "7807d5c392397f51d5df1fe9efcd639d923b9a029c31872e738071de85522202",
+      "skillPath": "skills/work-with-kombai/SKILL.md",
+      "source": "kombai-io/agent-plugins",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
