@@ -9,16 +9,27 @@ export default function initUniverse(universe) {
   let selected = 0;
 
   function select(index, announce = true) {
-    selected = (index + panels.length) % panels.length;
-    const previous = (selected + panels.length - 1) % panels.length;
+    const wrap = (position) => (position + panels.length) % panels.length;
+    const next = wrap(index);
+    if (next !== selected && panels[selected].contains(document.activeElement)) {
+      choices[next].focus({ preventScroll: true });
+    }
+    selected = next;
+    const slots = new Map([
+      [wrap(selected - 1), "left"],
+      [wrap(selected + 1), "right"],
+      [selected, "current"],
+    ]);
     for (const [position, panel] of panels.entries()) {
-      panel.dataset.slot = position === selected ? "current" : position === previous ? "left" : "right";
-      panel.querySelector("a").tabIndex = position === selected ? 0 : -1;
-      choices[position].setAttribute("aria-pressed", String(position === selected));
+      const isCurrent = position === selected;
+      panel.dataset.slot = slots.get(position) ?? "away";
+      panel.setAttribute("aria-hidden", String(!isCurrent));
+      panel.querySelector("a").tabIndex = isCurrent ? 0 : -1;
+      choices[position].setAttribute("aria-pressed", String(isCurrent));
     }
     liveDemo.href = demos[selected].href;
     liveDemo.setAttribute("aria-label", "Open live demo for " + choices[selected].textContent);
-    if (announce) status.textContent = choices[selected].textContent + " selected";
+    if (announce) status.textContent = `${choices[selected].textContent} selected, project ${selected + 1} of ${panels.length}`;
   }
 
   universe.classList.add("is-interactive");
