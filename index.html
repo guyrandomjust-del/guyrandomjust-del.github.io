@@ -639,6 +639,90 @@
       @media(max-height:540px) and (orientation:landscape){
         .copy h1{font-size:7.2vw}
       }
+
+      .project-window {
+        min-width: 0;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        overflow: hidden;
+        background: #211b1c;
+        margin-bottom: 26px;
+      }
+      .feature .project-window { margin: 0; box-shadow: 0 22px 75px #0008 }
+      .window-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 12px;
+        gap: 8px;
+        flex-wrap: wrap;
+        font-size: 12px;
+      }
+      .window-bar button, .window-bar a, .viewer-bar button, .viewer-bar a {
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+      }
+      .window-bar button { color: #d9c9ba; border-bottom: 2px solid transparent }
+      .window-bar button[aria-pressed=true] { color: #ffda9f; border-color: currentColor }
+      .window-bar button:focus-visible, .window-bar a:focus-visible { outline-offset: -2px }
+      .viewport { display: block; position: relative; aspect-ratio: 8/5; overflow: hidden }
+      .viewport .shot { position: absolute; inset: 0; margin: 0; border-radius: 0 }
+      .viewport iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 1280px;
+        height: 800px;
+        border: 0;
+        transform-origin: top left;
+        pointer-events: none;
+        background: white;
+      }
+      .viewport .shot[hidden], .viewport iframe[hidden] { display: none }
+      .viewport .launch {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: end;
+        justify-content: end;
+        padding: 12px;
+      }
+      .launch span {
+        background: #140f11ed;
+        color: var(--paper);
+        border: 1px solid #ffffff48;
+        border-radius: 20px;
+        font-size: 12px;
+        padding: 7px 13px;
+      }
+      .launch:hover span { color: #201917; background: var(--paper) }
+      .viewer {
+        padding: 0;
+        width: 96vw;
+        max-width: 1550px;
+        height: 92dvh;
+        border: 1px solid var(--line);
+        background: #191518;
+        color: var(--paper);
+        border-radius: 12px;
+      }
+      .viewer[open] { display: grid; grid-template-rows: auto minmax(0,1fr) }
+      .viewer::backdrop { background: #08060be6 }
+      .viewer-bar { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; padding: 6px 16px; font-size: 14px }
+      .viewer-bar strong { margin-right: auto }
+      .viewer-bar a { color: #ffd9a4 }
+      .viewer iframe { width: 100%; height: 100%; border: none; background: white }
+      body:has(.viewer[open]) { overflow: hidden }
+      @media (max-width: 1100px) {
+        .grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+      }
+      @media (max-width: 740px) {
+        .grid { grid-template-columns: minmax(0, 1fr) }
+        .viewer-bar { gap: 10px; font-size: 12px; padding-inline: 10px }
+      }
     </style>
   </head>
   <body>
@@ -737,13 +821,12 @@
                 loading="lazy"
                 width="1280"
                 height="800"
-                src="assets/projects/arteidian.webp"
-                alt="Arteidian Central community homepage"
+                src="assets/projects/arteidian.webp?v=2"
+                alt="Arteidian Central’s redesigned homepage with the official flag and imperial riders"
             /></a>
             <h3>Arteidian Central</h3>
             <p>
-              I built this pro bono site for a Roblox roleplay community to
-              publish news, share events and recruit members.
+              I built and redesigned this pro bono site for a Roblox roleplay community. Members can explore an interactive atlas, search the wiki and browse event photos.
             </p>
             <a class="link" href="https://arteidiancentral.rf.gd/?i=1"
               >Visit the community ⟶</a
@@ -786,7 +869,7 @@
           <div>
             <h3>About me</h3>
             <p>
-              I like figuring out how people find their way through large collections. For Talonà, that meant bringing records from several repositories into one search. For Arteidian Central, it meant putting news, events and recruitment in one place.
+              I like figuring out how people find their way through large collections. For Talonà, that meant bringing records from several repositories into one search. For Arteidian Central, I built a PHP dashboard so admins can publish news, manage events and update the map.
             </p>
             <p>I work with HTML, CSS and JavaScript, and experiment with desktop apps in Electron and multiplayer prototypes in Rust.
             </p>
@@ -813,6 +896,103 @@
         </div>
       </div>
     </footer>
+    <dialog class="viewer" aria-labelledby="viewer-title">
+      <div class="viewer-bar">
+        <strong id="viewer-title"></strong>
+        <a target="_blank" rel="noopener noreferrer">Open site ↗</a>
+        <button type="button" autofocus>Close ×</button>
+      </div>
+    </dialog>
+    <script>
+      (() => {
+        const viewer = document.querySelector(".viewer");
+        if (!viewer.showModal || !window.ResizeObserver) return;
+        viewer.querySelector("button").onclick = () => viewer.close();
+        viewer.addEventListener("close", () => viewer.querySelector("iframe")?.remove());
+
+        function embed(url, title) {
+          const frame = document.createElement("iframe");
+          frame.title = title;
+          frame.referrerPolicy = "no-referrer";
+          frame.sandbox = "allow-scripts allow-same-origin allow-forms allow-popups";
+          frame.allow = "autoplay 'none'; camera 'none'; microphone 'none'; geolocation 'none'";
+          frame.src = url;
+          return frame;
+        }
+
+        const resize = new ResizeObserver(entries => {
+          for (const entry of entries) {
+            entry.target.style.setProperty("--scale", entry.contentRect.width / 1280);
+          }
+        });
+        const load = new IntersectionObserver(entries => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            load.unobserve(entry.target);
+            entry.target.querySelector(".live-mode").click();
+          }
+        }, { rootMargin: "180px" });
+
+        for (const shot of document.querySelectorAll("#projects a.shot")) {
+          const name = shot.closest("article").querySelector("h2,h3").textContent;
+          const url = shot.href;
+          const box = document.createElement("div");
+          box.className = "project-window";
+          box.innerHTML = `
+            <div class="window-bar">
+              <button type="button" class="live-mode" aria-pressed="false">Live</button>
+              <button type="button" class="still-mode" aria-pressed="true">Screenshot</button>
+              <a target="_blank" rel="noopener noreferrer">Open site ↗</a>
+            </div>
+            <div class="viewport">
+              <button class="launch" type="button"><span>Expand ⤢</span></button>
+            </div>`;
+          const viewport = box.querySelector(".viewport");
+          const live = box.querySelector(".live-mode");
+          const still = box.querySelector(".still-mode");
+          const launch = box.querySelector(".launch");
+          const external = box.querySelector("a");
+          external.href = url;
+          external.setAttribute("aria-label", "Open " + name + " in a new tab");
+          launch.setAttribute("aria-label", "Expand " + name + " live website");
+          shot.replaceWith(box);
+          shot.tabIndex = -1;
+          viewport.prepend(shot);
+          resize.observe(viewport);
+          let frame;
+          function select(isLive) {
+            load.unobserve(box);
+            if (frame) frame.remove();
+            shot.hidden = false;
+            live.setAttribute("aria-pressed", String(isLive));
+            still.setAttribute("aria-pressed", String(!isLive));
+            if (!isLive) return;
+            const next = embed(url, name + " preview");
+            frame = next;
+            next.tabIndex = -1;
+            next.setAttribute("aria-hidden", "true");
+            next.style.transform = "scale(var(--scale))";
+            next.style.visibility = "hidden";
+            next.onload = () => {
+              if (!next.isConnected) return;
+              next.style.visibility = "visible";
+              shot.hidden = true;
+            };
+            next.onerror = () => { if (next.isConnected) select(false); };
+            viewport.insertBefore(next, launch);
+          }
+          live.onclick = () => select(true);
+          still.onclick = () => select(false);
+          launch.onclick = () => {
+            viewer.querySelector("strong").textContent = name;
+            viewer.querySelector("a").href = url;
+            viewer.append(embed(url, name + " interactive website"));
+            viewer.showModal();
+          };
+          load.observe(box);
+        }
+      })();
+    </script>
     <script>
       const find = (selector) => document.querySelector(selector);
       const stage = find(".stage");
