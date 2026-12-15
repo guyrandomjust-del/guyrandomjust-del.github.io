@@ -1,1584 +1,1384 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport"
-        content="width=device-width, initial-scale=1.0">
-
-  <title>guyrandomjust — Web Developer & Digital Experiences</title>
-
-  <meta name="description"
-        content="Explore interactive websites, digital archives, knowledge platforms and web experiments built by guyrandomjust.">
-
-  <meta name="theme-color" content="#08090d">
-
-  <meta property="og:title"
-        content="guyrandomjust — Developer Portfolio">
-  <meta property="og:description"
-        content="Building searchable archives, community websites and interactive digital experiences.">
-  <meta property="og:image"
-        content="https://guyrandomjust-del.github.io/assets/social.jpg">
-  <meta property="og:url"
-        content="https://guyrandomjust-del.github.io/">
-  <meta property="og:type" content="website">
-
-  <link rel="icon" href="./assets/icon.svg">
-  <link rel="preload"
-        href="./assets/fonts/manrope.woff2"
-        as="font"
-        type="font/woff2"
-        crossorigin>
-
-  <link rel="stylesheet" href="./assets/site.css">
-
-  <script defer src="./assets/site.js"></script>
-
-  <style>
-    :root {
-      --accent: #a7c8ff;
-      --accent-secondary: #b5a3ff;
-      --panel: #101218;
-      --border: rgba(255, 255, 255, 0.1);
-      --soft-text: #a5aab8;
-      --ease: cubic-bezier(.22, 1, .36, 1);
-    }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 90px;
-    }
-
-    body {
-      background: #08090d;
-    }
-
-    ::selection {
-      background: #a7c8ff;
-      color: #08090d;
-    }
-
-    a:focus-visible,
-    button:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 5px;
-    }
-
-    /* Reading progress */
-
-    .progress-track {
-      position: fixed;
-      inset: 0 0 auto;
-      height: 2px;
-      z-index: 1000;
-      pointer-events: none;
-    }
-
-    .progress-bar {
-      height: 100%;
-      transform: scaleX(0);
-      transform-origin: left;
-      background: linear-gradient(
-        90deg,
-        #78aaff,
-        #c1adff,
-        #9eefff
-      );
-    }
-
-    /* Navigation */
-
-    .masthead {
-      background: rgba(8, 9, 13, .78);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .button {
-      transition:
-        transform .3s var(--ease),
-        background .3s ease,
-        box-shadow .3s ease;
-    }
-
-    .button:hover {
-      transform: translateY(-3px);
-    }
-
-    .button-primary:hover {
-      box-shadow: 0 10px 40px #78aaff30;
-    }
-
-    /* Cinematic introduction */
-
-    .hero {
-      position: relative;
-      isolation: isolate;
-      min-height: calc(100svh - 74px);
-    }
-
-    .hero::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: -2;
-      pointer-events: none;
-      background:
-        radial-gradient(
-          ellipse at 78% 48%,
-          #244c9638,
-          transparent 52%
-        ),
-        radial-gradient(
-          ellipse at 95% 70%,
-          #62329320,
-          transparent 42%
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Wikilecta · guyrandomjust — Developer portfolio</title>
+    <meta
+      name="description"
+      content="Explore Wikilecta, an independent game atlas, and more web projects by guyrandomjust."
+    />
+    <meta
+      property="og:image"
+      content="https://guyrandomjust-del.github.io/assets/projects/wikilecta.webp"
+    />
+    <link rel="icon" href="assets/icon.svg" />
+    <link
+      rel="preload"
+      href="assets/fonts/manrope.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <style>
+      @font-face {
+        font-family: Manrope;
+        src: url(assets/fonts/manrope.woff2);
+        font-display: swap;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        color-scheme: dark;
+        --paper: #fff4dc;
+        --line: #fff1d433;
+        --gutter: 6vw;
+        scroll-behavior: smooth;
+        scroll-padding-top: 80px;
+      }
+      body {
+        margin: 0;
+        background: #100e10;
+        color: var(--paper);
+        font:
+          500 16px/1.6 Manrope,
+          sans-serif;
+      }
+      a,
+      button {
+        color: inherit;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      button {
+        background: none;
+        border: 0;
+        padding: 0;
+        font: inherit;
+      }
+      :is(button, a):focus-visible {
+        outline: 2px solid #ffcf82;
+        outline-offset: 5px;
+      }
+      header,
+      nav,
+      .row,
+      .brand,
+      .controls,
+      .chapters {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+      }
+      header {
+        position: fixed;
+        top: 0;
+        z-index: 10;
+        width: 100%;
+        justify-content: space-between;
+        padding: 22px var(--gutter);
+        background: linear-gradient(#09050888, transparent);
+        font-size: 14px;
+        transition: background 0.3s;
+      }
+      header.solid {
+        background: #100e10f5;
+        border-bottom: 1px solid var(--line);
+      }
+      .brand {
+        gap: 11px;
+        font-size: 17px;
+        font-weight: 800;
+        letter-spacing: -0.04em;
+      }
+      .mark {
+        width: 27px;
+        height: 27px;
+        border-radius: 50%;
+        border: 1px solid;
+        position: relative;
+        transform: rotate(-28deg);
+      }
+      .mark:before,
+      .mark:after {
+        content: "";
+        position: absolute;
+        inset: 0 6px;
+        border: 1px solid;
+        border-radius: 50%;
+      }
+      .mark:after {
+        inset: 8px -5px;
+      }
+      nav {
+        gap: 34px;
+      }
+      nav a:hover,
+      .link:hover {
+        color: #ffc580;
+      }
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 20px;
+        padding: 10px 20px;
+        border: 1px solid #fff3dc70;
+        border-radius: 40px;
+        font-size: 14px;
+        font-weight: 700;
+        transition: 0.3s;
+      }
+      .pill:hover,
+      .primary {
+        background: var(--paper);
+        color: #231210;
+      }
+      .primary {
+        padding: 14px 24px;
+      }
+      .primary:hover {
+        background: #ffcf93;
+        transform: translateY(-2px);
+      }
+      #story {
+        height: 400svh;
+        position: relative;
+      }
+      .stage {
+        position: sticky;
+        top: 0;
+        height: 100svh;
+        overflow: hidden;
+        isolation: isolate;
+        background: #16070d;
+        --accent: #ffcb91;
+      }
+      .sky,
+      canvas,
+      .texture {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+      .sky {
+        background: radial-gradient(
+          ellipse at 72% 52%,
+          #b43c1f 0%,
+          #761321 27%,
+          #390915 53%,
+          #13070e 91%
         );
-    }
-
-    .hero::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      background-image:
-        linear-gradient(#ffffff06 1px, transparent 1px),
-        linear-gradient(90deg, #ffffff06 1px, transparent 1px);
-      background-size: 60px 60px;
-      mask-image: radial-gradient(
-        ellipse at 75% 50%,
-        black,
-        transparent 70%
-      );
-    }
-
-    .hero h1 {
-      font-size: clamp(3rem, 6.7vw, 7.4rem);
-      line-height: .99;
-      letter-spacing: -.075em;
-      font-weight: 650;
-    }
-
-    .hero h1 span {
-      background: linear-gradient(
-        105deg,
-        #ffffff,
-        #a4c7ff 45%,
-        #baadff
-      );
-      background-clip: text;
-      -webkit-background-clip: text;
-      color: transparent;
-    }
-
-    .hero-intro {
-      max-width: 32rem;
-      font-size: clamp(1rem, 1.4vw, 1.3rem);
-      line-height: 1.7;
-      color: var(--soft-text);
-    }
-
-    .hero-copy {
-      animation: enter .9s var(--ease) both;
-    }
-
-    .hero-visual {
-      animation: enter 1.2s .15s var(--ease) both;
-    }
-
-    .hero-art {
-      filter: drop-shadow(0 32px 55px #0009);
-    }
-
-    .hero-layer {
-      transition:
-        transform .65s var(--ease),
-        box-shadow .65s var(--ease);
-    }
-
-    .layer-front {
-      border: 1px solid #ffffff35;
-    }
-
-    @keyframes enter {
-      from {
+        z-index: -5;
+      }
+      .blue {
+        background: radial-gradient(
+          ellipse at 72% 52%,
+          #25569a,
+          #0c235c 38%,
+          #030818 84%
+        );
+      }
+      .sea {
+        background: linear-gradient(
+          #241c35,
+          #ec8860 38%,
+          #633342 39%,
+          #053944 68%,
+          #01151d
+        );
+      }
+      .dark {
+        background: radial-gradient(
+          ellipse at 75% 55%,
+          #8c241b,
+          #380a15 44%,
+          #100712 85%
+        );
+      }
+      .blue,
+      .sea,
+      .dark {
         opacity: 0;
-        translate: 0 30px;
+        transition: opacity 0.8s;
       }
-
-      to {
+      [data-scene="1"] .blue,
+      [data-scene="2"] .sea,
+      [data-scene="3"] .dark {
         opacity: 1;
-        translate: 0 0;
       }
-    }
-
-    .availability {
-      display: flex;
-      align-items: center;
-      gap: .65rem;
-      color: var(--soft-text);
-      font-size: .8rem;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-      margin-bottom: 1.5rem;
-    }
-
-    .availability-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 18px #9abcff;
-    }
-
-    /* Featured case study */
-
-    .case-study {
-      padding-block: clamp(5rem, 10vw, 10rem);
-      background:
-        radial-gradient(
-          ellipse at 75% 40%,
-          #16336035,
-          transparent 55%
-        ),
-        #0b0d12;
-      border-block: 1px solid var(--border);
-    }
-
-    .case-heading {
-      max-width: 900px;
-      margin-bottom: 4rem;
-    }
-
-    .case-heading h2,
-    .portfolio-heading {
-      font-size: clamp(2.5rem, 6vw, 6rem);
-      line-height: 1.03;
-      letter-spacing: -.065em;
-      margin: 1rem 0;
-    }
-
-    .case-heading > p:last-child {
-      max-width: 650px;
-      color: var(--soft-text);
-      font-size: clamp(1rem, 1.5vw, 1.25rem);
-      line-height: 1.75;
-    }
-
-    .case-layout {
-      display: grid;
-      grid-template-columns: .8fr 1.4fr;
-      align-items: start;
-      gap: clamp(2rem, 6vw, 7rem);
-    }
-
-    .case-step {
-      min-height: 65vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: flex-start;
-      transition: opacity .5s;
-    }
-
-    .case-step h3 {
-      font-size: clamp(1.8rem, 3vw, 3.4rem);
-      letter-spacing: -.055em;
-      line-height: 1.08;
-      margin: 1rem 0;
-    }
-
-    .case-step p {
-      color: var(--soft-text);
-      line-height: 1.8;
-      font-size: 1.05rem;
-    }
-
-    .case-step .step-label {
-      color: var(--accent);
-      font-size: .75rem;
-      letter-spacing: .15em;
-      text-transform: uppercase;
-      font-weight: 750;
-    }
-
-    .case-screen {
-      position: sticky;
-      top: 20vh;
-      perspective: 1400px;
-    }
-
-    .screen-frame {
-      position: relative;
-      overflow: hidden;
-      background: #141822;
-      border: 1px solid #ffffff25;
-      border-radius: 18px;
-      box-shadow:
-        0 50px 100px #0008,
-        0 0 80px #518eff15;
-      transition: transform .9s var(--ease);
-    }
-
-    .screen-bar {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      padding: 14px 18px;
-      background: #161923;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .screen-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #51596c;
-    }
-
-    .screen-address {
-      margin-left: 10px;
-      font-size: .72rem;
-      color: #b6bed0;
-    }
-
-    .screen-content {
-      overflow: hidden;
-      aspect-ratio: 8 / 5;
-      background: #11141a;
-    }
-
-    .screen-content img {
-      width: 100%;
-      height: 100%;
-      display: block;
-      object-fit: cover;
-      transition: transform 1.1s var(--ease);
-    }
-
-    .case-screen[data-scene="0"] .screen-frame {
-      transform: rotateY(-9deg) rotateX(4deg) scale(.96);
-    }
-
-    .case-screen[data-scene="1"] .screen-content img {
-      transform-origin: top left;
-      transform: scale(1.5);
-    }
-
-    .case-screen[data-scene="2"] .screen-content img {
-      transform-origin: 58% 0%;
-      transform: scale(1.65);
-    }
-
-    .case-screen[data-scene="3"] .screen-content img {
-      transform-origin: 65% 55%;
-      transform: scale(1.2);
-    }
-
-    .case-screen[data-scene="3"] .screen-frame {
-      transform: rotateY(4deg);
-    }
-
-    .scene-controls {
-      display: flex;
-      gap: .5rem;
-      margin-top: 1.5rem;
-    }
-
-    .scene-controls span {
-      flex: 1;
-      height: 3px;
-      border-radius: 10px;
-      background: #ffffff17;
-      transition: background .4s;
-    }
-
-    .scene-controls span.active {
-      background: var(--accent);
-    }
-
-    .mobile-shot {
-      display: none;
-      width: 100%;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      margin-top: 1.5rem;
-    }
-
-    /* Project gallery */
-
-    .project-gallery {
-      padding-block: clamp(5rem, 9vw, 9rem);
-    }
-
-    .gallery-intro {
-      margin-bottom: 3rem;
-    }
-
-    .gallery-intro p {
-      max-width: 650px;
-      line-height: 1.7;
-      color: var(--soft-text);
-    }
-
-    .universe {
-      margin-bottom: 5rem;
-    }
-
-    .universe-guide {
-      color: var(--soft-text);
-      font-size: .9rem;
-      margin-top: 1rem;
-    }
-
-    .project-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.5rem;
-    }
-
-    .project-card {
-      overflow: hidden;
-      border-radius: 20px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      transition:
-        transform .5s var(--ease),
-        border-color .4s,
-        box-shadow .4s;
-    }
-
-    .project-card:hover {
-      transform: translateY(-7px);
-      border-color: #a7c8ff66;
-      box-shadow: 0 26px 60px #0005;
-    }
-
-    .project-image {
-      display: block;
-      overflow: hidden;
-      aspect-ratio: 8 / 5;
-      background: #151a23;
-    }
-
-    .project-image img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform .8s var(--ease);
-    }
-
-    .project-card:hover img {
-      transform: scale(1.045);
-    }
-
-    .project-content {
-      padding: clamp(1.4rem, 3vw, 2.5rem);
-    }
-
-    .project-content h3 {
-      font-size: clamp(1.6rem, 3vw, 2.7rem);
-      letter-spacing: -.055em;
-      margin: .8rem 0;
-    }
-
-    .project-content > p:not(.eyebrow) {
-      color: var(--soft-text);
-      line-height: 1.75;
-    }
-
-    .project-content .actions {
-      margin-top: 1.5rem;
-    }
-
-    .project-wide {
-      grid-column: 1 / -1;
-      display: grid;
-      grid-template-columns: 1.15fr 1fr;
-      align-items: center;
-    }
-
-    .project-wide .project-image {
-      height: 100%;
-    }
-
-    /* Experiments */
-
-    .experiment {
-      margin-top: 2rem;
-      padding: clamp(1.5rem, 4vw, 3rem);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 2rem;
-      border: 1px solid var(--border);
-      background: linear-gradient(110deg, #10141e, #0d0f15);
-      border-radius: 20px;
-    }
-
-    .experiment h3 {
-      margin: .7rem 0;
-      font-size: clamp(1.5rem, 3vw, 2.5rem);
-      letter-spacing: -.05em;
-    }
-
-    .experiment p:not(.eyebrow) {
-      max-width: 580px;
-      color: var(--soft-text);
-      line-height: 1.7;
-    }
-
-    /* About and contact */
-
-    .about {
-      border-top: 1px solid var(--border);
-    }
-
-    .about-detail > p {
-      line-height: 1.8;
-    }
-
-    .contact-section {
-      position: relative;
-      isolation: isolate;
-      background:
-        radial-gradient(
-          ellipse at 20% 80%,
-          #2445734a,
-          transparent 60%
-        ),
-        #0c0e14;
-    }
-
-    .contact-section h2 {
-      font-size: clamp(2.5rem, 5vw, 5.5rem);
-      letter-spacing: -.065em;
-      line-height: 1.04;
-    }
-
-    /* Scroll reveals */
-
-    .reveal-pending {
-      opacity: 0;
-      transform: translateY(32px);
-      transition:
-        opacity .8s var(--ease),
-        transform .8s var(--ease);
-    }
-
-    .reveal-pending.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Tablets and mobile */
-
-    @media (max-width: 56rem) {
-      .hero {
-        min-height: auto;
-        padding-block: 6rem;
+      [data-scene="1"] {
+        --accent: #9ddfff;
       }
-
-      .case-layout {
+      [data-scene="2"] {
+        --accent: #ffe3ab;
+      }
+      canvas {
+        z-index: -3;
+      }
+      #water {
+        z-index: -4;
+        opacity: 0;
+        transition: opacity 0.65s;
+      }
+      [data-scene="2"] #water {
+        opacity: 1;
+      }
+      .texture {
+        z-index: -2;
+        background:
+          linear-gradient(90deg, #0c05094d, transparent 62%),
+          linear-gradient(transparent 78%, #08030c88);
+      }
+      [data-scene="2"] .texture {
+        background:
+          linear-gradient(90deg, #03141de6, transparent 82%),
+          linear-gradient(transparent 70%, #031117aa);
+      }
+      .copy {
+        position: absolute;
+        left: var(--gutter);
+        top: 49%;
+        width: 44%;
+        transform: translateY(-50%);
+        transition:
+          opacity 0.45s,
+          translate 0.6s;
+        z-index: 1;
+      }
+      .copy[hidden] {
         display: block;
+        visibility: hidden;
+        opacity: 0;
+        translate: 0 22px;
+        transition:
+          opacity 0.35s,
+          translate 0.5s,
+          visibility 0s 0.35s;
+        pointer-events: none;
       }
-
-      .case-screen {
-        display: none;
+      .eyebrow,
+      .small {
+        font:
+          650 11px/1.5 Manrope,
+          sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 0.19em;
+        color: var(--accent, #f4b57d);
       }
-
-      .case-step {
-        min-height: auto;
-        margin-bottom: 4rem;
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 13px;
       }
-
-      .mobile-shot {
+      .eyebrow:before {
+        content: "";
+        width: 34px;
+        height: 1px;
+        background: currentColor;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: Georgia, "Times New Roman", serif;
+        font-weight: 400;
+        letter-spacing: -0.055em;
+        line-height: 0.97;
+      }
+      h1 {
+        font-size: 9.6vw;
+        margin: 20px 0 12px;
+      }
+      h2 {
+        font-size: clamp(54px, 7vw, 130px);
+        margin: 22px 0;
+      }
+      em {
+        font-weight: 400;
+        color: var(--accent, #ffc79b);
+      }
+      .subtitle {
+        font:
+          italic 400 clamp(24px, 3.15vw, 64px) / 1.1 Georgia,
+          serif;
+        letter-spacing: -0.04em;
+        color: var(--accent);
+      }
+      .desc {
+        max-width: 405px;
+        color: #fff3e4d9;
+        font-size: clamp(15px, 1.17vw, 21px);
+        margin: 24px 0 30px;
+      }
+      .row {
+        flex-wrap: wrap;
+        gap: 22px;
+        font-size: 14px;
+      }
+      .link {
+        border-bottom: 1px solid #fff4dc60;
+        padding: 5px 0;
+      }
+      .controls {
+        position: absolute;
+        left: var(--gutter);
+        right: var(--gutter);
+        bottom: 4.5%;
+        justify-content: space-between;
+        border-top: 1px solid var(--line);
+        padding-top: 20px;
+      }
+      .chapters {
+        gap: clamp(18px, 3vw, 52px);
+      }
+      .chapters button {
+        position: relative;
+        color: #fff3e4af;
+        font-size: 14px;
+        padding: 10px 0;
+      }
+      .chapters button[aria-current] {
+        color: #fff3dd;
+      }
+      .chapters button[aria-current]:before {
+        content: "";
+        position: absolute;
+        height: 2px;
+        width: 100%;
+        background: var(--accent);
+        top: -23px;
+      }
+      .arrows {
+        display: flex;
+        gap: 10px;
+      }
+      .arrows button,
+      .pause {
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        border: 1px solid #ffffff55;
+        font-size: 21px;
+      }
+      .arrows button:hover {
+        background: #ffffff20;
+      }
+      .arrows button:disabled {
+        opacity: 0.35;
+        cursor: default;
+      }
+      #pause {
+        font-size: 14px;
+      }
+      .hint {
+        color: #fff3e4b8;
+        font-size: 12px;
+        letter-spacing: 0.04em;
+      }
+      .preview {
+        position: absolute;
+        right: 4%;
+        width: 49%;
+        top: 48%;
+        transform: translateY(-50%) perspective(1100px) rotateY(-22deg)
+          scale(0.75);
+        opacity: 0;
+        visibility: hidden;
+        transition:
+          opacity 0.6s,
+          transform 1s,
+          visibility 0s 0.6s;
+        box-shadow:
+          0 40px 90px #090103a6,
+          0 0 60px #ff744431;
+        border: 1px solid #ffe8c98a;
+        border-radius: 14px;
+        overflow: hidden;
+      }
+      .preview img {
         display: block;
-      }
-
-      .project-wide {
-        display: block;
-      }
-
-      .project-wide .project-image {
+        width: 100%;
         height: auto;
       }
-    }
-
-    @media (max-width: 44rem) {
-      .hero h1 {
-        font-size: clamp(2.65rem, 11vw, 4.5rem);
+      [data-scene="3"] .preview {
+        transform: translateY(-50%) perspective(1100px) rotateY(-9deg);
+        opacity: 1;
+        visibility: visible;
+        transition-delay: 0s;
       }
-
-      .hero-visual {
-        margin-top: 1.5rem;
+      [data-scene="3"] .preview:hover {
+        transform: translateY(-50%);
       }
-
-      .project-grid {
-        grid-template-columns: 1fr;
+      .lower {
+        padding: 100px var(--gutter);
+        max-width: 1760px;
+        margin: auto;
       }
-
-      .case-heading {
-        margin-bottom: 3rem;
+      .lower h2 {
+        font-size: clamp(48px, 6vw, 110px);
+        margin-bottom: 50px;
       }
-
-      .project-gallery {
-        padding-block: 4rem;
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 3vw;
       }
-
-      .universe {
-        margin-bottom: 3rem;
+      .grid img {
+        width: 100%;
+        display: block;
+        height: auto;
+        transition: transform 0.6s;
       }
-
-      .actions {
+      .shot {
+        display: block;
+        overflow: hidden;
+        border-radius: 10px;
+        margin-bottom: 26px;
+      }
+      .shot:hover img {
+        transform: scale(1.055);
+      }
+      h3 {
+        font-size: clamp(28px, 3vw, 54px);
+        letter-spacing: -0.04em;
+      }
+      .lower p:not(.eyebrow) {
+        color: #c8bfb9;
+        margin: 18px 0;
+        max-width: 640px;
+      }
+      .split {
+        margin-top: 72px;
+        padding-top: 42px;
+        border-top: 1px solid var(--line);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 28px;
         flex-wrap: wrap;
       }
-
-      .project-card {
-        border-radius: 14px;
+      #contact {
+        background:
+          radial-gradient(ellipse at 10% 100%, #641020, transparent 85%),
+          #1a0911;
       }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
+      #contact h2 {
+        margin-bottom: 30px;
       }
-
-      *,
-      *::before,
-      *::after {
-        animation: none !important;
-        transition: none !important;
+      #contact .row {
+        margin-top: 28px;
       }
-
-      .reveal-pending {
-        opacity: 1;
-        transform: none;
+      #status {
+        font-size: 13px;
       }
-
-      .case-screen .screen-frame,
-      .case-screen .screen-content img {
-        transform: none !important;
+      .skip {
+        position: fixed;
+        top: -200px;
+        z-index: 20;
+        background: #111;
+        padding: 12px;
       }
-
-      .case-step {
-        min-height: auto;
-        padding-block: 2rem;
+      .skip:focus {
+        top: 0;
       }
-    }
-  </style>
-</head>
-
-<body>
-
-  <div class="progress-track" aria-hidden="true">
-    <div class="progress-bar" id="progress"></div>
-  </div>
-
-  <div class="portfolio">
-
-    <a class="skip" href="#main">Skip to content</a>
-
-    <!-- Navigation -->
-
-    <header class="masthead">
-      <div class="shell masthead-inner">
-
-        <a class="brand" href="#home">
-          <span class="brand-mark" aria-hidden="true"></span>
-          guyrandomjust
-        </a>
-
-        <button class="menu-toggle"
-                type="button"
-                aria-expanded="false"
-                aria-controls="primary-nav"
-                hidden>
-          Menu
-        </button>
-
-        <nav class="primary-nav"
-             id="primary-nav"
-             aria-label="Primary">
-
-          <a href="#home" aria-current="location">Home</a>
-          <a href="#projects">Work</a>
-          <a href="#about">About</a>
-          <a href="#contact">Contact</a>
-
-          <a href="https://github.com/guyrandomjust-del"
-             target="_blank"
-             rel="noopener noreferrer">
-            GitHub ↗
-          </a>
-
-        </nav>
-
-        <a class="button button-outline masthead-cta"
-           href="mailto:guyrandomjust@gmail.com">
-          Hire me ↗
-        </a>
-
-      </div>
-    </header>
-
-    <main id="main">
-
-      <!-- Hero -->
-
-      <section class="hero shell"
-               id="home"
-               aria-labelledby="hero-title">
-
-        <div class="hero-copy">
-
-          <p class="availability">
-            <span class="availability-dot"></span>
-            Web developer & creator
-          </p>
-
-          <h1 id="hero-title">
-            Digital archives.<br>
-            <span>Built to explore.</span>
-          </h1>
-
-          <p class="hero-intro">
-            I build searchable archives, interactive wikis
-            and community websites that make information
-            easier to discover.
-          </p>
-
-          <div class="actions">
-
-            <a class="button button-primary" href="#projects">
-              Explore my work ↓
-            </a>
-
-            <a class="button button-outline" href="#contact">
-              Let's talk ↗
-            </a>
-
-          </div>
-
-        </div>
-
-        <div class="hero-visual" aria-hidden="true">
-
-          <div class="hero-axis"></div>
-
-          <div class="hero-art">
-
-            <div class="hero-layer layer-back"></div>
-            <div class="hero-layer layer-mid"></div>
-
-            <div class="hero-layer layer-front">
-              <img
-                src="./assets/projects/talona-hero.webp"
-                width="640"
-                height="400"
-                fetchpriority="high"
-                alt="">
-            </div>
-
-          </div>
-
-        </div>
-
-        <a class="scroll-link" href="#projects">
-          ↓ Featured project
-        </a>
-
-      </section>
-
-      <!-- Cinematic case study -->
-
-      <section id="projects" class="case-study">
-
-        <div class="shell" id="talona">
-
-          <div class="case-heading" data-reveal>
-
-            <p class="eyebrow">Featured project</p>
-
-            <h2>Talonà Archives.</h2>
-
-            <p>
-              A searchable digital archive that brings
-              collections, threads and media from multiple
-              GitHub Pages repositories into one interface.
-            </p>
-
-          </div>
-
-          <div class="case-layout">
-
-            <div class="case-story">
-
-              <article class="case-step">
-
-                <p class="step-label">The challenge</p>
-
-                <h3>Scattered records.</h3>
-
-                <p>
-                  When an archive spans several repositories,
-                  finding a particular record can mean searching
-                  through multiple collections.
-                </p>
-
-                <p>
-                  I built a central portal where visitors can
-                  explore those collections together.
-                </p>
-
-                <img class="mobile-shot"
-                     src="./assets/projects/talona.webp"
-                     loading="lazy"
-                     width="1280"
-                     height="800"
-                     alt="Talonà Archives overview">
-
-              </article>
-
-              <article class="case-step">
-
-                <p class="step-label">Organization</p>
-
-                <h3>Every collection in reach.</h3>
-
-                <p>
-                  A collection sidebar lets visitors narrow
-                  the archive to the categories that interest
-                  them and browse related records.
-                </p>
-
-                <img class="mobile-shot"
-                     src="./assets/projects/talona.webp"
-                     loading="lazy"
-                     width="1280"
-                     height="800"
-                     alt="Archive collection navigation">
-
-              </article>
-
-              <article class="case-step">
-
-                <p class="step-label">Discovery</p>
-
-                <h3>Find what matters.</h3>
-
-                <p>
-                  Visitors can search across collections
-                  and sort records by date, post count
-                  or media.
-                </p>
-
-                <img class="mobile-shot"
-                     src="./assets/projects/talona.webp"
-                     loading="lazy"
-                     width="1280"
-                     height="800"
-                     alt="Talonà search and sorting controls">
-
-              </article>
-
-              <article class="case-step">
-
-                <p class="step-label">Implementation</p>
-
-                <h3>Built for the open web.</h3>
-
-                <p>
-                  The archive uses HTML, CSS and JavaScript,
-                  with GitHub Pages hosting the public interface
-                  and its distributed collections.
-                </p>
-
-                <ul class="tags" aria-label="Technologies">
-                  <li>HTML</li>
-                  <li>CSS</li>
-                  <li>JavaScript</li>
-                  <li>GitHub Pages</li>
-                </ul>
-
-                <div class="actions">
-
-                  <a class="button button-primary"
-                     href="https://guyrandomjust-del.github.io/talona-archives/"
-                     target="_blank"
-                     rel="noopener noreferrer">
-                    Live demo ↗
-                  </a>
-
-                  <a class="text-link"
-                     href="https://github.com/guyrandomjust-del/talona-archives"
-                     target="_blank"
-                     rel="noopener noreferrer">
-                    Source code ↗
-                  </a>
-
-                </div>
-
-              </article>
-
-            </div>
-
-            <div class="case-screen" data-scene="0">
-
-              <div class="screen-frame">
-
-                <div class="screen-bar" aria-hidden="true">
-                  <span class="screen-dot"></span>
-                  <span class="screen-dot"></span>
-                  <span class="screen-dot"></span>
-                  <span class="screen-address">
-                    Talonà Archives
-                  </span>
-                </div>
-
-                <div class="screen-content">
-                  <img
-                    src="./assets/projects/talona.webp"
-                    width="1280"
-                    height="800"
-                    loading="lazy"
-                    alt="Talonà Archives showing searchable collections and archived records">
-                </div>
-
-              </div>
-
-              <div class="scene-controls" aria-hidden="true">
-                <span class="active"></span>
-                <span></span>
-                <span></span>
-                <span></span>
-              </div>
-
-            </div>
-
-          </div>
-
-        </div>
-
-      </section>
-
-      <!-- Interactive project viewer -->
-
-      <section class="project-gallery shell"
-               aria-labelledby="universe-title">
-
-        <div class="gallery-intro" data-reveal>
-
-          <h2 class="portfolio-heading" id="universe-title">
-            Project Universe.
-          </h2>
-
-          <p>
-            Explore the websites, archives and knowledge
-            platforms I've worked on.
-          </p>
-
-          <p class="universe-guide" hidden>
-            Swipe, use the arrow keys or select a project.
-          </p>
-
-        </div>
-
-        <div class="universe">
-
-          <div class="universe-stage">
-
-            <div class="universe-panel" data-project="0">
-              <a href="#talona">
-                <img src="./assets/projects/talona.webp"
-                     width="1280" height="800"
-                     loading="lazy" alt="">
-                <span>Talonà Archives</span>
-              </a>
-            </div>
-
-            <div class="universe-panel" data-project="1">
-              <a href="#wikilecta">
-                <img src="./assets/projects/wikilecta.webp"
-                     width="1280" height="800"
-                     loading="lazy" alt="">
-                <span>Wikilecta</span>
-              </a>
-            </div>
-
-            <div class="universe-panel" data-project="2">
-              <a href="#asterion">
-                <img src="./assets/projects/asterion.webp"
-                     width="1280" height="800"
-                     loading="lazy" alt="">
-                <span>Asterion Wiki</span>
-              </a>
-            </div>
-
-            <div class="universe-panel" data-project="3">
-              <a href="#arteidian">
-                <img src="./assets/projects/arteidian.webp"
-                     width="1280" height="800"
-                     loading="lazy" alt="">
-                <span>Arteidian Central</span>
-              </a>
-            </div>
-
-          </div>
-
-          <div class="universe-controls" hidden>
-
-            <button type="button"
-                    data-step="-1"
-                    aria-label="Previous project">←</button>
-
-            <div class="project-options"
-                 role="group"
-                 aria-label="Choose a project">
-
-              <button data-select="0" aria-pressed="true">
-                Talonà Archives
-              </button>
-
-              <button data-select="1" aria-pressed="false">
-                Wikilecta
-              </button>
-
-              <button data-select="2" aria-pressed="false">
-                Asterion Wiki
-              </button>
-
-              <button data-select="3" aria-pressed="false">
-                Arteidian Central
-              </button>
-
-            </div>
-
-            <button type="button"
-                    data-step="1"
-                    aria-label="Next project">→</button>
-
-            <a class="text-link universe-live"
-               href="https://guyrandomjust-del.github.io/talona-archives/"
-               target="_blank"
-               rel="noopener noreferrer">
-              Open live demo ↗
-            </a>
-
-            <p class="sr-only" role="status"></p>
-
-          </div>
-
-        </div>
-
-        <!-- Project details -->
-
-        <div class="project-grid">
-
-          <article class="project-card"
-                   id="wikilecta"
-                   data-reveal>
-
-            <a class="project-image"
-               href="https://wikilecta.rf.gd/?i=1"
-               target="_blank"
-               rel="noopener noreferrer">
-
-              <img src="./assets/projects/wikilecta.webp"
-                   loading="lazy"
-                   width="1280"
-                   height="800"
-                   alt="Wikilecta homepage">
-
-            </a>
-
-            <div class="project-content">
-
-              <p class="eyebrow">Knowledge platform</p>
-
-              <h3>Wikilecta</h3>
-
-              <p>
-                A wiki-style publishing platform for organizing
-                and exploring reference information, with a
-                separate Windows desktop companion.
-              </p>
-
-              <ul class="tags">
-                <li>Wiki publishing</li>
-                <li>Electron</li>
-                <li>Windows</li>
-              </ul>
-
-              <div class="actions">
-
-                <a class="button button-primary"
-                   href="https://wikilecta.rf.gd/?i=1"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                  Visit Wikilecta ↗
-                </a>
-
-                <a class="text-link"
-                   href="https://github.com/guyrandomjust-del/wikilecta"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                  Desktop app ↗
-                </a>
-
-              </div>
-
-            </div>
-
-          </article>
-
-          <article class="project-card"
-                   id="asterion"
-                   data-reveal>
-
-            <a class="project-image"
-               href="https://asterionwiki.byethost31.com/?i=1"
-               target="_blank"
-               rel="noopener noreferrer">
-
-              <img src="./assets/projects/asterion.webp"
-                   width="1280"
-                   height="800"
-                   loading="lazy"
-                   alt="Asterion Wiki reference catalogue">
-
-            </a>
-
-            <div class="project-content">
-
-              <p class="eyebrow">Reference catalogue</p>
-
-              <h3>Asterion Wiki</h3>
-
-              <p>
-                A searchable knowledge base with category
-                browsing and structured reference records.
-                The public site lists Knowledge Inc. as
-                its current owner.
-              </p>
-
-              <ul class="tags">
-                <li>Search</li>
-                <li>Categories</li>
-                <li>Knowledge base</li>
-              </ul>
-
-              <div class="actions">
-
-                <a class="button button-primary"
-                   href="https://asterionwiki.byethost31.com/?i=1"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                  Visit Asterion ↗
-                </a>
-
-              </div>
-
-            </div>
-
-          </article>
-
-          <article class="project-card project-wide"
-                   id="arteidian"
-                   data-reveal>
-
-            <a class="project-image"
-               href="https://arteidiancentral.rf.gd/?i=1"
-               target="_blank"
-               rel="noopener noreferrer">
-
-              <img src="./assets/projects/arteidian.webp"
-                   width="1280"
-                   height="800"
-                   loading="lazy"
-                   alt="Arteidian Central community website">
-
-            </a>
-
-            <div class="project-content">
-
-              <p class="eyebrow">Community website</p>
-
-              <h3>Arteidian Central</h3>
-
-              <p>
-                I independently developed the official website
-                for The Arteidian Empire, a Roblox roleplay
-                community inspired by the early twentieth century.
-              </p>
-
-              <p>
-                The website brings announcements, upcoming
-                events and recruitment information together.
-                I completed this project pro bono using free
-                development tools and resources.
-              </p>
-
-              <ul class="tags">
-                <li>Community</li>
-                <li>Event calendar</li>
-                <li>Recruitment</li>
-              </ul>
-
-              <div class="actions">
-
-                <a class="button button-primary"
-                   href="https://arteidiancentral.rf.gd/?i=1"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                  Explore website ↗
-                </a>
-
-              </div>
-
-            </div>
-
-          </article>
-
-        </div>
-
-        <!-- Experiments -->
-
-        <article class="experiment" data-reveal>
-
-          <div>
-
-            <p class="eyebrow">Experimental projects</p>
-
-            <h3>Democratic Sandbox</h3>
-
-            <p>
-              A multiplayer sandbox prototype exploring
-              elected administration, a Bevy 3D client
-              and a QUIC server built with Rust.
-            </p>
-
-            <ul class="tags">
-              <li>Rust</li>
-              <li>Bevy</li>
-              <li>QUIC</li>
-            </ul>
-
-          </div>
-
-          <a class="button button-outline"
-             href="https://github.com/guyrandomjust-del/democratic-sandbox"
-             target="_blank"
-             rel="noopener noreferrer">
-            View source ↗
-          </a>
-
-        </article>
-
-      </section>
-
-      <!-- About -->
-
-      <section class="section about shell"
-               id="about"
-               aria-labelledby="about-title">
-
-        <div data-reveal>
-
-          <p class="eyebrow">About me</p>
-
-          <h2 id="about-title">
-            Curious about how things work.
-          </h2>
-
-        </div>
-
-        <div class="about-detail" data-reveal>
-
-          <p>
-            I'm guyrandomjust, an independent developer
-            interested in web design, digital archives
-            and interactive experiences.
-          </p>
-
-          <p>
-            I enjoy taking an idea from its first interface
-            to a working website that people can explore
-            and use.
-          </p>
-
-          <dl class="capabilities">
-
-            <div>
-              <dt>Web development</dt>
-              <dd>HTML, CSS, JavaScript and responsive layouts.</dd>
-            </div>
-
-            <div>
-              <dt>Search and discovery</dt>
-              <dd>Searchable collections, filtering and sorting.</dd>
-            </div>
-
-            <div>
-              <dt>Knowledge platforms</dt>
-              <dd>Digital archives, wikis and reference catalogues.</dd>
-            </div>
-
-            <div>
-              <dt>Technical experiments</dt>
-              <dd>Electron, Rust, Bevy and interactive interfaces.</dd>
-            </div>
-
-          </dl>
-
-        </div>
-
-      </section>
-
-      <!-- Contact -->
-
-      <section class="section contact-section"
-               id="contact"
-               aria-labelledby="contact-title">
-
-        <div class="shell contact-grid">
-
-          <div data-reveal>
-
-            <p class="eyebrow">Get in touch</p>
-
-            <h2 id="contact-title">
-              Let's build something.
-            </h2>
-
-            <p>
-              Have a website in mind, a development
-              opportunity or a project you want to
-              collaborate on?
-            </p>
-
-            <a class="button button-primary"
-               href="mailto:guyrandomjust@gmail.com?subject=Project%20Inquiry">
-              Start a conversation ↗
-            </a>
-
-          </div>
-
-          <div class="contact-links" data-reveal>
-
-            <a class="contact-row"
-               href="mailto:guyrandomjust@gmail.com">
-
-              <span>Email</span>
-              guyrandomjust@gmail.com ↗
-
-            </a>
-
-            <div class="contact-row discord-row">
-
-              <span>Discord</span>
-
-              <strong id="discord-username">@GUYRANDOMJUST</strong>
-
-              <button class="button button-outline"
-                      type="button"
-                      id="discord-copy"
-                      hidden>
-                Copy username
-              </button>
-
-              <p class="copy-status"
-                 role="status"
-                 id="copy-status"></p>
-
-            </div>
-
-            <a class="contact-row"
-               href="https://github.com/guyrandomjust-del"
-               target="_blank"
-               rel="noopener noreferrer">
-
-              <span>GitHub</span>
-              Explore my repositories ↗
-
-            </a>
-
-          </div>
-
-        </div>
-
-      </section>
-
-    </main>
-
-    <!-- Footer -->
-
-    <footer class="footer">
-
-      <div class="shell footer-inner">
-
-        <p>guyrandomjust · Built with HTML, CSS and JavaScript.</p>
-
-        <nav aria-label="Footer">
-          <a href="#home">Home</a>
-          <a href="#projects">Work</a>
-          <a href="#about">About</a>
-          <a href="#contact">Contact</a>
-          <a href="https://github.com/guyrandomjust-del">GitHub</a>
-        </nav>
-
-        <small>© <span id="year"></span> guyrandomjust</small>
-
-      </div>
-
-    </footer>
-
-  </div>
-
-  <script>
-    (() => {
-      "use strict";
-
-      const progress = document.getElementById("progress");
-      const screen = document.querySelector(".case-screen");
-      const steps = Array.from(
-        document.querySelectorAll(".case-step")
-      );
-
-      const indicators = Array.from(
-        document.querySelectorAll(".scene-controls span")
-      );
-
-      const motion = matchMedia(
-        "(prefers-reduced-motion: reduce)"
-      );
-
-      const desktop = matchMedia("(min-width: 56.01rem)");
-
-      document.getElementById("year").textContent =
-        new Date().getFullYear();
-
-      // Reveal content as the visitor scrolls.
-
-      if ("IntersectionObserver" in window && !motion.matches) {
-        const revealObserver = new IntersectionObserver(
-          entries => {
-            for (const entry of entries) {
-              if (!entry.isIntersecting) continue;
-
-              entry.target.classList.add("visible");
-
-              revealObserver.unobserve(entry.target);
-            }
-          },
-          {
-            threshold: 0.08,
-            rootMargin: "0px 0px 30px 0px"
-          }
-        );
-
-        document.querySelectorAll("[data-reveal]").forEach(
-          element => {
-            element.classList.add("reveal-pending");
-            revealObserver.observe(element);
-
-            element.addEventListener("focusin", () => {
-              element.classList.add("visible");
-              revealObserver.unobserve(element);
-            });
-          }
-        );
-      }
-
-      // Synchronize the archive preview with the case study.
-
-      let activeScene = -1;
-
-      function updateCaseStudy() {
-        if (!desktop.matches || motion.matches) return;
-
-        const center = window.innerHeight * 0.5;
-
-        let closestIndex = 0;
-        let closestDistance = Infinity;
-
-        steps.forEach((step, index) => {
-          const rect = step.getBoundingClientRect();
-          const stepCenter = rect.top + rect.height / 2;
-          const distance = Math.abs(stepCenter - center);
-
-          if (distance < closestDistance) {
-            closestDistance = distance;
-            closestIndex = index;
-          }
-        });
-
-        if (closestIndex === activeScene) return;
-
-        activeScene = closestIndex;
-        screen.dataset.scene = String(activeScene);
-
-        indicators.forEach((indicator, index) => {
-          indicator.classList.toggle(
-            "active",
-            index === activeScene
-          );
-        });
-      }
-
-      // Update the reading progress indicator.
-
-      function updateProgress() {
-        const root = document.documentElement;
-        const distance = root.scrollHeight - window.innerHeight;
-
-        const fraction = distance > 0
-          ? Math.min(1, Math.max(0, window.scrollY / distance))
-          : 0;
-
-        progress.style.transform = `scaleX(${fraction})`;
-      }
-
-      // Schedule visual updates once per animation frame.
-
-      let framePending = false;
-
-      function requestUpdate() {
-        if (framePending) return;
-
-        framePending = true;
-
-        requestAnimationFrame(() => {
-          updateProgress();
-          updateCaseStudy();
-          framePending = false;
-        });
-      }
-
-      window.addEventListener("scroll", requestUpdate, {
-        passive: true
-      });
-
-      window.addEventListener("resize", requestUpdate);
-      window.addEventListener("load", requestUpdate);
-
-      motion.addEventListener("change", () => {
-        if (motion.matches) {
-          document.querySelectorAll(".reveal-pending")
-            .forEach(element => {
-              element.classList.add("visible");
-            });
+      @media (max-width: 900px) {
+        .hint {
+          display: none;
         }
+        .grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .row {
+          gap: 14px;
+        }
+        nav {
+          gap: 16px;
+        }
+      }
+      @media (max-width: 740px), (max-aspect-ratio: 4/5) {
+        header {
+          padding-block: 14px;
+        }
+        nav {
+          display: none;
+        }
+        .brand {
+          font-size: 15px;
+        }
+        .pill {
+          font-size: 13px;
+          padding: 10px 15px;
+          gap: 12px;
+        }
+        .copy {
+          top: 12%;
+          width: 88%;
+          transform: none;
+        }
+        h1 {
+          font-size: min(18vw, 10svh);
+          margin: 8px 0 4px;
+        }
+        h2 {
+          font-size: min(12vw, 7.5svh);
+          margin: 10px 0;
+        }
+        .subtitle {
+          font-size: min(7vw, 4svh);
+        }
+        .desc {
+          margin: 12px 0 16px;
+          font-size: 14px;
+          max-width: 380px;
+        }
+        .eyebrow {
+          font-size: 10px;
+        }
+        .sky:first-child {
+          background: radial-gradient(
+            ellipse at 50% 69%,
+            #b43821,
+            #65101d 34%,
+            #16070e 81%
+          );
+        }
+        .blue {
+          background: radial-gradient(ellipse at 50% 70%, #21468c, #03081b 80%);
+        }
+        .texture,
+        [data-scene="2"] .texture {
+          background: linear-gradient(
+            #060412a6 0%,
+            #0a071555 40%,
+            transparent 62%,
+            #08051388
+          );
+        }
+        .controls {
+          bottom: 2%;
+          padding-top: 10px;
+          gap: 8px;
+        }
+        .chapters {
+          gap: 3vw;
+        }
+        .chapters button {
+          font-size: 12px;
+        }
+        .chapters button[aria-current]:before {
+          top: -11px;
+        }
+        .arrows {
+          gap: 4px;
+        }
+        .arrows button {
+          width: 34px;
+          height: 34px;
+          font-size: 17px;
+        }
+        #pause {
+          position: absolute;
+          bottom: 62px;
+          right: 0;
+        }
+        .preview {
+          width: min(78vw, 52svh);
+          right: 50%;
+          top: 68%;
+        }
+        [data-scene="3"] .preview,
+        [data-scene="3"] .preview:hover {
+          transform: translate(50%, -50%);
+        }
+        .lower {
+          padding-block: 65px;
+        }
+        .grid {
+          grid-template-columns: 1fr;
+          gap: 54px;
+        }
+        .lower h2 {
+          margin-bottom: 30px;
+        }
+        .split {
+          margin-top: 48px;
+        }
+      }
+      @media (max-height: 690px) and (max-width: 740px) {
+        .desc {
+          font-size: 13px;
+          margin: 8px 0;
+        }
+        .subtitle {
+          display: none;
+        }
+        .copy {
+          top: 13%;
+        }
+        .chapters {
+          gap: 7px;
+        }
+        .arrows button {
+          width: 30px;
+          height: 30px;
+        }
+        .preview {
+          width: min(70vw, 45svh);
+          top: 70%;
+        }
+        .controls {
+          bottom: 1%;
+        }
+        .chapters button {
+          font-size: 11px;
+        }
+      }
+      @media (max-height: 540px) and (orientation: landscape) {
+        header {
+          padding-block: 6px;
+        }
+        .copy {
+          top: 49%;
+          width: 48%;
+          transform: translateY(-50%);
+        }
+        h1,
+        h2 {
+          font-size: 11vh;
+          margin: 6px 0;
+        }
+        .subtitle,
+        .desc,
+        .hint {
+          display: none;
+        }
+        .row {
+          margin-top: 12px;
+        }
+        .controls {
+          padding-top: 4px;
+          bottom: 2%;
+        }
+        .chapters button[aria-current]:before {
+          top: -5px;
+        }
+        .preview {
+          right: 6%;
+          width: 40%;
+          top: 49%;
+        }
+        [data-scene="3"] .preview,
+        [data-scene="3"] .preview:hover {
+          transform: translateY(-50%);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        :root {
+          scroll-behavior: auto;
+        }
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#projects">Skip to more projects</a>
+    <header>
+      <a class="brand" href="#home"><span class="mark"></span>guyrandomjust</a>
+      <nav>
+        <a href="#wikilecta">Wikilecta</a><a href="#projects">Projects</a
+        ><a href="#about">About</a
+        ><a href="https://github.com/guyrandomjust-del">GitHub ⟶</a>
+      </nav>
+      <a class="pill" href="#contact">Hire me ⟶</a>
+    </header>
+    <main id="home">
+      <div id="story">
+        <span id="wikilecta" style="position: absolute; top: 0"></span>
+        <section class="stage" aria-label="Wikilecta showcase" data-scene="0">
+          <div class="sky"></div>
+          <div class="sky blue"></div>
+          <div class="sky sea"></div>
+          <div class="sky dark"></div>
+          <canvas id="water" aria-hidden="true"></canvas>
+          <canvas id="atlas" aria-hidden="true"></canvas>
+          <div class="texture"></div>
+          <article class="copy">
+            <p class="eyebrow">Featured project</p>
+            <h1>Wikilecta</h1>
+            <p class="subtitle">The independent game atlas.</p>
+            <p class="desc">
+              Explore the places, characters and stories of game worlds, and
+              discover how they connect.
+            </p>
+            <div class="row">
+              <a
+                class="pill primary"
+                href="https://wikilecta.rf.gd/?i=1"
+                target="_blank"
+                rel="noopener"
+                >Open Wikilecta ⟶</a
+              ><a class="link" href="#projects">More work ↓</a>
+            </div>
+          </article>
+          <article class="copy" hidden>
+            <p class="eyebrow">Wikilecta · Connections</p>
+            <h2>Follow the<br /><em>connections.</em></h2>
+            <p class="desc">
+              Start with a faction. Follow its players into a conflict, then
+              trace the events that shaped its story.
+            </p>
+            <a
+              class="pill"
+              href="https://wikilecta.rf.gd/?i=1"
+              target="_blank"
+              rel="noopener"
+              >Explore the atlas ⟶</a
+            >
+          </article>
+          <article class="copy" hidden>
+            <p class="eyebrow">Wikilecta · Timeline</p>
+            <h2>One event.<br /><em>Many ripples.</em></h2>
+            <p class="desc">
+              Use the timeline to put events in order. Compare pages to see how
+              the same turning point looks from different sides.
+            </p>
+            <button class="pill" id="ripple">Make a ripple</button>
+          </article>
+          <article class="copy" hidden>
+            <p class="eyebrow">Wikilecta · Web &amp; Windows</p>
+            <h2>Inside<br /><em>the atlas.</em></h2>
+            <p class="desc">
+              Search for a world, browse categories or pick a random page.
+              Wikilecta also has a Windows desktop companion built with
+              Electron.
+            </p>
+            <div class="row">
+              <a
+                class="pill primary"
+                href="https://wikilecta.rf.gd/?i=1"
+                target="_blank"
+                rel="noopener"
+                >Open Wikilecta ⟶</a
+              ><a
+                class="link"
+                href="https://github.com/guyrandomjust-del/wikilecta"
+                >Desktop app ⟶</a
+              >
+            </div>
+          </article>
+          <a
+            class="preview"
+            href="https://wikilecta.rf.gd/?i=1"
+            target="_blank"
+            rel="noopener"
+            ><img
+              src="assets/projects/wikilecta.webp"
+              width="1280"
+              height="800"
+              alt="Open Wikilecta, showing the Game Atlas search, category list and latest articles"
+          /></a>
+          <div class="controls">
+            <div class="chapters" role="group" aria-label="Showcase chapters">
+              <button aria-current="step">Atlas</button
+              ><button>Connections</button><button>Timeline</button
+              ><button>Interface</button>
+            </div>
+            <span class="hint">Scroll to explore &nbsp; ↓</span>
+            <div class="arrows">
+              <button id="pause" aria-label="Pause animation">Ⅱ</button>
+              <button id="prev" aria-label="Previous chapter" disabled>
+                ←
+              </button>
+              <button id="next" aria-label="Next chapter">→</button>
+            </div>
+          </div>
+        </section>
+      </div>
+      <section id="projects" class="lower">
+        <p class="eyebrow">Selected projects</p>
+        <h2>Beyond <em>Wikilecta.</em></h2>
+        <div class="grid">
+          <article id="talona">
+            <a
+              class="shot"
+              href="https://guyrandomjust-del.github.io/talona-archives/"
+              ><img
+                loading="lazy"
+                width="1280"
+                height="800"
+                src="assets/projects/talona.webp"
+                alt="Talonà collection filters and thread index"
+            /></a>
+            <h3>Talonà Archives</h3>
+            <p>
+              I built one searchable index for threads and media spread across
+              several GitHub Pages repositories.
+            </p>
+            <div class="row">
+              <a
+                class="link"
+                href="https://guyrandomjust-del.github.io/talona-archives/"
+                >Live archive ⟶</a
+              ><a
+                class="link"
+                href="https://github.com/guyrandomjust-del/talona-archives"
+                >Source ⟶</a
+              >
+            </div>
+          </article>
+          <article id="arteidian">
+            <a class="shot" href="https://arteidiancentral.rf.gd/?i=1"
+              ><img
+                loading="lazy"
+                width="1280"
+                height="800"
+                src="assets/projects/arteidian.webp"
+                alt="Arteidian Central community homepage"
+            /></a>
+            <h3>Arteidian Central</h3>
+            <p>
+              I built this pro bono site for a Roblox roleplay community to
+              publish news, share events and recruit members.
+            </p>
+            <a class="link" href="https://arteidiancentral.rf.gd/?i=1"
+              >Visit the community ⟶</a
+            >
+          </article>
+          <article id="asterion">
+            <a class="shot" href="https://asterionwiki.byethost31.com/?i=1"
+              ><img
+                loading="lazy"
+                width="1280"
+                height="800"
+                src="assets/projects/asterion.webp"
+                alt="Asterion Wiki reference catalogue"
+            /></a>
+            <h3>Asterion Wiki</h3>
+            <p>
+              A reference catalogue with record search and category browsing.
+              The site lists Knowledge Inc. as its current owner.
+            </p>
+            <a class="link" href="https://asterionwiki.byethost31.com/?i=1"
+              >Browse the wiki ⟶</a
+            >
+          </article>
+        </div>
+        <div class="split">
+          <div>
+            <h3>Democratic Sandbox</h3>
+            <p>
+              A Rust multiplayer prototype with elected administration, a Bevy
+              3D client and a QUIC server.
+            </p>
+          </div>
+          <a
+            class="pill"
+            href="https://github.com/guyrandomjust-del/democratic-sandbox"
+            >View source ⟶</a
+          >
+        </div>
+        <div class="split" id="about">
+          <div>
+            <h3>About me</h3>
+            <p>
+              I'm guyrandomjust. I build wikis, searchable archives and
+              community websites. I especially enjoy designing ways to navigate
+              large collections, from a simple filter to a map of related
+              topics.
+            </p>
+          </div>
+          <a class="link" href="https://github.com/guyrandomjust-del"
+            >GitHub ⟶</a
+          >
+        </div>
+      </section>
+    </main>
+    <footer id="contact">
+      <div class="lower">
+        <p class="eyebrow">Contact</p>
+        <h2>Let's build <em>together.</em></h2>
+        <div class="row">
+          <a class="pill primary" href="mailto:guyrandomjust@gmail.com"
+            >guyrandomjust@gmail.com ⟶</a
+          ><button class="link" id="discord">
+            Copy Discord · @GUYRANDOMJUST</button
+          ><span role="status" id="status"></span>
+        </div>
+        <div class="split">
+          <span>© guyrandomjust</span><a href="#home">Back to top ↑</a>
+        </div>
+      </div>
+    </footer>
+    <script>
+      const find = (selector) => document.querySelector(selector);
+      const stage = find(".stage");
+      const story = find("#story");
+      const chapters = [...document.querySelectorAll(".chapters button")];
+      const panels = [...document.querySelectorAll(".copy")];
+      const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+      const atlas = find("#atlas");
+      const ctx = atlas.getContext("2d");
+      const tau = Math.PI * 2;
+      let width, height, cx, cy, radius, compact;
+      let scene = 0,
+        time = 0,
+        rotation = 0,
+        paused = reduced.matches;
+      let lastFrame = 0,
+        pointer = 0,
+        visible = true;
 
-        requestUpdate();
+      function go(index) {
+        if (index === 4) return find("#projects").scrollIntoView();
+        window.scrollTo({ top: story.offsetTop + index * stage.offsetHeight });
+      }
+      chapters.forEach((button, index) => (button.onclick = () => go(index)));
+      find("#prev").onclick = () => go(scene - 1);
+      find("#next").onclick = () => go(scene + 1);
+      stage.onkeydown = (event) => {
+        if (event.key === "ArrowRight") go(scene + 1);
+        if (event.key === "ArrowLeft" && scene) go(scene - 1);
+      };
+      function sync() {
+        const offset = -story.getBoundingClientRect().top;
+        visible = offset < story.offsetHeight && offset > -height;
+        find("header").classList.toggle(
+          "solid",
+          offset > story.offsetHeight - height + 10,
+        );
+        const index = Math.max(
+          0,
+          Math.min(3, Math.floor(offset / height + 0.5)),
+        );
+        if (scene === index) return;
+        scene = index;
+        stage.dataset.scene = index;
+        panels.forEach((panel, i) => {
+          if (i !== index && panel.contains(document.activeElement))
+            chapters[index].focus({ preventScroll: true });
+          panel.hidden = i !== index;
+          if (i === index) chapters[i].setAttribute("aria-current", "step");
+          else chapters[i].removeAttribute("aria-current");
+        });
+        find("#prev").disabled = !scene;
+        find("#next").setAttribute(
+          "aria-label",
+          scene === 3 ? "More projects" : "Next chapter",
+        );
+        draw();
+      }
+      function playback() {
+        find("#pause").textContent = paused ? "▷" : "Ⅱ";
+        find("#pause").setAttribute(
+          "aria-label",
+          paused ? "Play animation" : "Pause animation",
+        );
+      }
+      find("#pause").onclick = () => {
+        paused = !paused;
+        playback();
+      };
+      reduced.onchange = () => {
+        paused = reduced.matches;
+        playback();
+      };
+      playback();
+      find("#discord").onclick = async () => {
+        try {
+          await navigator.clipboard.writeText("@GUYRANDOMJUST");
+          find("#status").textContent = "Username copied";
+        } catch {
+          find("#status").textContent = "Select and copy @GUYRANDOMJUST";
+        }
+      };
+
+      // Create a repeatable, fictional geography on a sphere.
+      let seed = 193;
+      function random() {
+        seed = (seed * 16807) % 2147483647;
+        return seed / 2147483647;
+      }
+      const stars = Array.from({ length: 430 }, () => [
+        random(),
+        random(),
+        random(),
+        random(),
+      ]);
+      const land = [];
+      for (let i = 0; i < 24000; i++) {
+        const y = 1 - (2 * i) / 24000;
+        const lat = Math.sqrt(1 - y * y);
+        const x = lat * Math.cos(i * 2.399963);
+        const z = lat * Math.sin(i * 2.399963);
+        const field =
+          Math.sin(x * 6 + y * 3) +
+          Math.sin(y * 8 + z * 4) +
+          Math.cos(z * 7 + x * 5) +
+          0.54 * Math.sin(x * 19 - z * 14 + y * 9) +
+          0.3 * Math.cos(y * 43 + x * 13) +
+          0.24 * random();
+        if (field > 0.35) land.push([x, y, z, field]);
+      }
+      function line(x, y, endX, endY, color, weight = 1) {
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(endX, endY);
+        ctx.strokeStyle = color;
+        ctx.lineWidth = weight;
+        ctx.stroke();
+      }
+      function dot(x, y, size, color) {
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.arc(x, y, size, 0, tau);
+        ctx.fill();
+      }
+      function glow(x, y, r, color) {
+        const light = ctx.createRadialGradient(x, y, 0, x, y, r);
+        light.addColorStop(0, color);
+        light.addColorStop(1, "transparent");
+        ctx.fillStyle = light;
+        ctx.fillRect(x - r, y - r, r * 2, r * 2);
+      }
+      function orbit(a, b, tilt, angle, front) {
+        ctx.save();
+        ctx.rotate(tilt);
+        ctx.beginPath();
+        ctx.ellipse(0, 0, a, b, 0, front ? 0 : Math.PI, front ? Math.PI : tau);
+        ctx.strokeStyle = front ? "#ffdb9ac4" : "#ffc48a70";
+        ctx.lineWidth = front ? 1.1 : 0.8;
+        ctx.stroke();
+        if (Math.sin(angle) > 0 === front) {
+          const x = a * Math.cos(angle),
+            y = b * Math.sin(angle);
+          glow(x, y, 24, "#ffae51");
+          dot(x, y, 3.1, "#fff6d4");
+        }
+        ctx.restore();
+      }
+      function globe() {
+        const r = radius;
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(-0.26);
+        glow(0, 0, 1.48 * r, "#ffab45");
+        const rings = [
+          [1.48, 0.34, -0.19, time * 0.32 + 0.6],
+          [1.32, 0.57, 1.2, time * 0.26 + 3],
+          [1.52, 0.38, 0.59, 4 - time * 0.23],
+        ];
+        for (const [a, b, tilt, angle] of rings)
+          orbit(r * a, r * b, tilt, angle, false);
+        ctx.save();
+        ctx.rotate(time * 0.023);
+        for (let i = 0; i < 240; i++) {
+          const t = (i * tau) / 240;
+          const length = i % 10 === 0 ? 1.13 : 1.097;
+          line(
+            Math.cos(t) * r * 1.08,
+            Math.sin(t) * r * 1.08,
+            Math.cos(t) * r * length,
+            Math.sin(t) * r * length,
+            "#ffd49299",
+            0.85,
+          );
+        }
+        ctx.restore();
+        const surface = ctx.createRadialGradient(
+          -r * 0.44,
+          -r * 0.54,
+          0,
+          0,
+          0,
+          r,
+        );
+        surface.addColorStop(0, "#b9421e");
+        surface.addColorStop(0.62, "#60101b");
+        surface.addColorStop(0.94, "#250715");
+        surface.addColorStop(1, "#a44021");
+        dot(0, 0, r, surface);
+        ctx.save();
+        ctx.clip();
+        ctx.strokeStyle = "#ffbf6760";
+        ctx.lineWidth = 0.65;
+        for (let i = -6; i <= 6; i++) {
+          const t = (i * Math.PI) / 14;
+          ctx.beginPath();
+          ctx.ellipse(
+            0,
+            r * Math.sin(t),
+            r * Math.cos(t),
+            0.08 * r * Math.cos(t),
+            0,
+            0,
+            tau,
+          );
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.ellipse(
+            0,
+            0,
+            r * Math.abs(Math.sin(t + (rotation % 0.224))),
+            r,
+            0,
+            0,
+            tau,
+          );
+          ctx.stroke();
+        }
+        const c = Math.cos(rotation),
+          s = Math.sin(rotation);
+        for (const [x, y, z, f] of land) {
+          const depth = z * c - x * s;
+          if (depth <= 0) continue;
+          const size = Math.max(0.85, r * 0.008) * (0.65 + depth * 0.45);
+          ctx.fillStyle =
+            f < 0.7 ? "#fff1bd" : depth > 0.38 ? "#ffbc67" : "#e98042";
+          ctx.fillRect((x * c + z * s) * r, y * r, size, size);
+        }
+        ctx.restore();
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0, tau);
+        ctx.strokeStyle = "#ffdfa6";
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+        for (const [a, b, tilt, angle] of rings)
+          orbit(r * a, r * b, tilt, angle, true);
+        glow(-r * 0.68, -r * 0.73, r * 0.38, "#ffb45bbb");
+        ctx.restore();
+      }
+      const topics = ["Factions", "Players", "Events", "Lore", "Mechanics"];
+      function constellation() {
+        const nodes = topics.map((name, i) => {
+          const a = (tau * i) / 5 - 1.57 + 0.1 * Math.sin(time + i);
+          return [
+            cx + radius * 1.05 * Math.cos(a),
+            cy + radius * 0.89 * Math.sin(a),
+            name,
+          ];
+        });
+        nodes.push([cx, cy, "Wikilecta"]);
+        for (let i = 0; i < nodes.length; i++) {
+          const [x, y, name] = nodes[i];
+          for (let j = 0; j < i; j++) {
+            const [u, v] = nodes[j];
+            line(x, y, u, v, "#9bdfff48");
+            const t = (time * 0.17 + j * 0.28 + i * 0.15) % 1;
+            dot(x + (u - x) * t, y + (v - y) * t, 1.6, "#edffff");
+          }
+          glow(x, y, radius * 0.38, "#85caffb0");
+          for (let k = 0; k < 175; k++) {
+            const a = k * 2.4 + time * (0.24 + (k % 7) * 0.02);
+            const d = radius * 0.23 * Math.sqrt(k / 175);
+            dot(x + Math.cos(a) * d, y + Math.sin(a) * d * 0.7, 1, "#c5eeffad");
+          }
+          dot(x, y, 4, "white");
+          ctx.fillStyle = "#fff";
+          ctx.font = (compact ? "15" : "21") + "px Georgia";
+          ctx.textAlign = "center";
+          ctx.fillText(name, x, y - 15);
+        }
+      }
+
+      // Water surface with layered waves, reflected light and touch ripples.
+      const water = find("#water");
+      const gl = water.getContext("webgl", { antialias: false, alpha: false });
+      let program;
+      if (gl) {
+        function shader(type, source) {
+          const part = gl.createShader(type);
+          gl.shaderSource(part, source);
+          gl.compileShader(part);
+          if (!gl.getShaderParameter(part, gl.COMPILE_STATUS))
+            throw Error(gl.getShaderInfoLog(part));
+          return part;
+        }
+        try {
+          program = gl.createProgram();
+          gl.attachShader(
+            program,
+            shader(
+              gl.VERTEX_SHADER,
+              "attribute vec2 p; void main(){gl_Position=vec4(p,0.,1.);}",
+            ),
+          );
+          gl.attachShader(
+            program,
+            shader(
+              gl.FRAGMENT_SHADER,
+              `
+      precision highp float;
+      uniform vec2 size,hit;
+      uniform float t,age,sun;
+      float hash(vec2 p){return fract(sin(dot(p,vec2(41.3,73.7)))*43758.54);}
+      float noise(vec2 p){
+        vec2 i=floor(p),f=fract(p);
+        f=f*f*(3.-2.*f);
+        return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);
+      }
+      void main(){
+        vec2 uv=gl_FragCoord.xy/size;
+        float aspect=size.x/size.y;
+        float x=(uv.x-sun)*aspect;
+        float h=uv.y-(aspect<.81?.46:.61);
+        vec3 warm=vec3(1.,.56,.29);
+        vec3 col=mix(vec3(1.,.64,.39),vec3(.19,.12,.24),smoothstep(0.,.44,h));
+        float dist=length(vec2(x,h-.07));
+        col+=warm*.44*exp(-dist*6.)+vec3(1.,.9,.64)*(1.-smoothstep(.039,.041,dist));
+        if(h<0.){
+          float depth=-h;
+          vec2 q=vec2(x*6.,3.)/(depth+.09);
+          float n=noise(q*vec2(1.,6.)+t*.5)*.55+noise(q*vec2(2.,14.)-t*.72)*.3+noise(q*vec2(6.,28.)+t)*.15;
+          float d=length((uv-hit)*vec2(aspect,2.));
+          float ring=sin(155.*d-13.*age)*exp(-abs(d-age*.19)*20.-age*.65);
+          n+=ring*.45;
+          float reflection=exp(-abs(x+(n-.5)*(.14+depth))*(9.+17.*n));
+          col=mix(vec3(.01,.095,.12),vec3(.075,.29,.30),n);
+          col=mix(col,warm,exp(-depth*6.)*n);
+          col+=vec3(1.,.63,.33)*reflection*(.45+2.5*smoothstep(.51,.74,n));
+          col+=vec3(.28,.4,.4)*smoothstep(.66,.92,n);
+        }
+        gl_FragColor=vec4(col,1.);
+      }`,
+            ),
+          );
+          gl.linkProgram(program);
+          if (!gl.getProgramParameter(program, gl.LINK_STATUS))
+            throw Error(gl.getProgramInfoLog(program));
+          gl.useProgram(program);
+          gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+          gl.bufferData(
+            gl.ARRAY_BUFFER,
+            new Float32Array([-1, -1, 3, -1, -1, 3]),
+            gl.STATIC_DRAW,
+          );
+          const pos = gl.getAttribLocation(program, "p");
+          gl.enableVertexAttribArray(pos);
+          gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+        } catch (error) {
+          console.warn(error);
+          program = null;
+        }
+      }
+      if (!program) water.hidden = true;
+      let hitX = 0.7,
+        hitY = 0.31,
+        hitTime = -5;
+      function ripple(x, y) {
+        hitX = x;
+        hitY = y;
+        hitTime = time;
+        draw();
+      }
+      find("#ripple").onclick = () => ripple(compact ? 0.5 : 0.72, 0.31);
+      stage.addEventListener("pointerdown", (event) => {
+        if (scene === 2 && !event.target.closest("a,button"))
+          ripple(
+            event.clientX / width,
+            Math.min(0.59, 1 - event.clientY / height),
+          );
       });
-
-      requestUpdate();
-    })();
-  </script>
-
-</body>
+      stage.addEventListener("pointermove", (event) => {
+        if (event.pointerType === "mouse")
+          pointer = event.clientX / width - 0.5;
+      });
+      function ocean() {
+        const age = paused ? 0.8 : time - hitTime;
+        if (program) {
+          gl.uniform2f(
+            gl.getUniformLocation(program, "size"),
+            water.width,
+            water.height,
+          );
+          gl.uniform2f(gl.getUniformLocation(program, "hit"), hitX, hitY);
+          gl.uniform1f(gl.getUniformLocation(program, "t"), time);
+          gl.uniform1f(gl.getUniformLocation(program, "age"), age);
+          gl.uniform1f(
+            gl.getUniformLocation(program, "sun"),
+            compact ? 0.5 : 0.72,
+          );
+          gl.drawArrays(gl.TRIANGLES, 0, 3);
+        }
+        if (!program || age < 3) {
+          for (let i = 0; i < 4; i++) {
+            const size = 10 + ((age + i * 0.5) % 3) * width * 0.08;
+            ctx.strokeStyle =
+              "rgba(255,227,176," + (1 - size / (width * 0.28)) * 0.52 + ")";
+            ctx.beginPath();
+            ctx.ellipse(
+              width * hitX,
+              height * (1 - hitY),
+              size,
+              size * 0.29,
+              0,
+              0,
+              tau,
+            );
+            ctx.stroke();
+          }
+        }
+      }
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+        if (scene === 2) return ocean();
+        for (const [x, y, z, a] of stars) {
+          ctx.globalAlpha = 0.25 + a * 0.6;
+          dot(
+            x * width,
+            (y * height + time * z * 3) % height,
+            z * 1.25,
+            scene === 1 ? "#adceff" : "#ffcf97",
+          );
+        }
+        ctx.globalAlpha = 1;
+        if (scene === 0) globe();
+        if (scene === 1) constellation();
+      }
+      function resize() {
+        width = stage.clientWidth;
+        height = stage.clientHeight;
+        compact =
+          matchMedia("(max-width:740px),(max-aspect-ratio:4/5)").matches &&
+          !(height <= 540 && width > height);
+        cx = width * (compact ? 0.5 : 0.72);
+        cy = height * (compact ? (height < 690 ? 0.705 : 0.682) : 0.485);
+        radius = compact
+          ? Math.min(width * 0.286, height * (height < 690 ? 0.124 : 0.144))
+          : Math.min(width * 0.178, height * 0.292);
+        const scale = Math.min(devicePixelRatio, 1.75);
+        atlas.width = width * scale;
+        atlas.height = height * scale;
+        ctx.setTransform(scale, 0, 0, scale, 0, 0);
+        water.width = Math.min(width, 1500);
+        water.height = (water.width * height) / width;
+        if (gl) gl.viewport(0, 0, water.width, water.height);
+        sync();
+        draw();
+      }
+      function animate(now) {
+        if (!paused && visible && now - lastFrame > 30) {
+          const dt = Math.min(0.06, (now - lastFrame) / 1000);
+          time += dt;
+          rotation += dt * (0.13 + pointer * 0.24);
+          lastFrame = now;
+          draw();
+        }
+        requestAnimationFrame(animate);
+      }
+      window.addEventListener("scroll", sync, { passive: true });
+      window.addEventListener("resize", resize);
+      resize();
+      requestAnimationFrame(animate);
+    </script>
+  </body>
 </html>
